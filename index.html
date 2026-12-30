@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORAL CAR | Location de voitures à El Jadida</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f6f7f9;color:#111;overflow-x:hidden}
+header{background:linear-gradient(135deg,#0b1220,#1b2a4a);color:#fff;text-align:center;padding:60px 20px}
+h1{font-size:48px;margin:0;animation:up 1s ease both}h1 span{color:#f5b301}
+header p{animation:up 1s .2s ease both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.bandeau{background:#f5b301;font-weight:bold;padding:12px;white-space:nowrap;overflow:hidden}
+.bandeau div{display:inline-block;animation:slide 14s linear infinite}
+@keyframes slide{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.btn{display:inline-block;background:#f5b301;color:#111;padding:14px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px;transition:.3s}
+.btn:active{transform:scale(.95)}.wa{background:#25D366;color:#fff}
+section{max-width:900px;margin:auto;padding:25px 18px}
+.cars{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #0002;opacity:0;transform:translateY(40px);transition:.7s}
+.card.show{opacity:1;transform:none}
+.card img{width:100%;height:180px;object-fit:cover;transition:.5s}
+.card:active img{transform:scale(1.08)}
+.card div{padding:15px}.price{color:#c98a00;font-weight:bold}
+input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd;border-radius:12px}
+.send{width:100%;padding:16px;background:#25D366;color:#fff;border:0;border-radius:14px;font-size:17px;font-weight:bold}
+.float{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;padding:16px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 10px 25px #0004;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(max-width:600px){.cars{grid-template-columns:1fr}h1{font-size:40px}}
+</style></head><body>
+
+<header>
+<p>⭐ 4.6 (21 avis Google) • Ouvert 24h/24</p>
+<h1>ORAL <span>CAR</span></h1>
+<p>Location de voitures à El Jadida</p>
+<a class="btn wa" href="#book">Réserver sur WhatsApp</a>
+<a class="btn" href="tel:+212662329107">📞 06 62 32 91 07</a>
+</header>
+
+<div class="bandeau"><div>🚗 Ouvert 24h/24 &nbsp;•&nbsp; 📍 El Jadida &nbsp;•&nbsp; 💬 Réservation WhatsApp &nbsp;•&nbsp; ⭐ 4.6 sur Google</div></div>
+
+<section><h2>Nos voitures</h2><div class="cars" id="cars"></div></section>
+
+<section id="book"><h2>Réservation rapide</h2>
+<input id="name" placeholder="Nom complet">
+<input id="phone" placeholder="Téléphone">
+<select id="car"></select>
+<label>Date de départ</label><input id="d1" type="date">
+<label>Date de retour</label><input id="d2" type="date">
+<input id="place" placeholder="Lieu de livraison: El Jadida, gare, aéroport...">
+<button class="send" onclick="send()">Envoyer sur WhatsApp</button>
+</section>
+
+<section><h2>Nous trouver</h2>
+<p>📍 Bd Khalil Jabrane, Résid. Niama 1, El Jadida 24000</p>
+<a class="btn" href="https://share.google/3sjjgPGCMbFcsVvrs">Ouvrir dans Google Maps</a>
+</section>
+
+<a class="float" href="https://wa.me/212662329107">💬 WhatsApp</a>
+
+<script>
+const cars=[
+["Dacia Logan","https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"],
+["Dacia Sandero","https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800"],
+["Hyundai Accent","https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"],
+["Renault Clio","https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800"]];
+document.getElementById('cars').innerHTML=cars.map(c=>`<div class="card"><img src="${c[1]}"><div><h3>${c[0]}</h3><p class="price">Prix sur demande</p><button class="send" onclick="car.value='${c[0]}';location.hash='book'">Je réserve</button></div></div>`).join('');
+car.innerHTML=cars.map(c=>`<option>${c[0]}</option>`).join('');
+let obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}));
+document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+function send(){
+let t=`Bonjour ORAL CAR%0ANom: ${name.value}%0ATéléphone: ${phone.value}%0AVoiture: ${car.value}%0ADépart: ${d1.value}%0ARetour: ${d2.value}%0ALieu: ${place.value}`;
+open('https://wa.me/212662329107?text='+t)}
+</script></body></html>
