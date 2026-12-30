@@ -1,71 +1,116 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ORAL CAR | Location de voitures à El Jadida</title>
+<title>ORAL CAR - Location de Voitures</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f6f7f9;color:#111;overflow-x:hidden}
-header{background:linear-gradient(135deg,#0b1220,#1b2a4a);color:#fff;text-align:center;padding:60px 20px}
-h1{font-size:48px;margin:0;animation:up 1s ease both}h1 span{color:#f5b301}
-header p{animation:up 1s .2s ease both}
-@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.bandeau{background:#f5b301;font-weight:bold;padding:12px;white-space:nowrap;overflow:hidden}
-.bandeau div{display:inline-block;animation:slide 14s linear infinite}
-@keyframes slide{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
-.btn{display:inline-block;background:#f5b301;color:#111;padding:14px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px;transition:.3s}
-.btn:active{transform:scale(.95)}.wa{background:#25D366;color:#fff}
-section{max-width:900px;margin:auto;padding:25px 18px}
-.cars{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #0002;opacity:0;transform:translateY(40px);transition:.7s}
-.card.show{opacity:1;transform:none}
-.card img{width:100%;height:180px;object-fit:cover;transition:.5s}
-.card:active img{transform:scale(1.08)}
-.card div{padding:15px}.price{color:#c98a00;font-weight:bold}
-input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd;border-radius:12px}
-.send{width:100%;padding:16px;background:#25D366;color:#fff;border:0;border-radius:14px;font-size:17px;font-weight:bold}
-.float{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;padding:16px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 10px 25px #0004;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@media(max-width:600px){.cars{grid-template-columns:1fr}h1{font-size:40px}}
-</style></head><body>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;scroll-behavior:smooth}
+body{background:linear-gradient(135deg,#0b0b0f,#1a1a22);color:#fff;overflow-x:hidden}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200%}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse{100%{box-shadow:0 0 0 18px transparent}}
+header{padding:20px;text-align:center;background:#000;border-bottom:2px solid #d4af37}
+header h1,.gold{font-family:'Playfair Display',serif;background:linear-gradient(90deg,#d4af37,#fff2b2,#d4af37);background-size:200%;-webkit-background-clip:text;color:transparent;animation:shine 3s linear infinite}
+header h1{font-size:36px;letter-spacing:4px}
+header p{color:#ccc;letter-spacing:3px;font-size:12px}
+nav{display:flex;justify-content:center;gap:20px;padding:14px;background:#000;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none}nav a:hover{color:#d4af37}
+.hero{text-align:center;padding:65px 20px}.hero>*{animation:fadeUp 1s both}
+.badge{display:inline-block;border:1px solid #d4af37;color:#d4af37;padding:7px 18px;border-radius:30px;letter-spacing:2px;margin-bottom:20px;animation:float 3s infinite}
+.hero h2{font-family:'Playfair Display',serif;font-size:44px;line-height:1.2}
+.hero p{color:#bbb;margin:18px auto 28px;font-weight:300;max-width:550px;line-height:1.7}
+.btn{display:inline-block;background:linear-gradient(45deg,#d4af37,#f5d76e);color:#000;padding:14px 30px;border-radius:30px;text-decoration:none;font-weight:600;border:none;cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-4px) scale(1.05)}
+.title{text-align:center;font-family:'Playfair Display',serif;font-size:32px;color:#d4af37;margin:35px 20px 20px}
+.title small{display:block;font-family:Poppins;font-size:13px;color:#999;letter-spacing:2px;font-weight:300}
+.cars,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:20px;max-width:1100px;margin:auto}
+.card,.box{background:#17171f;border:1px solid #d4af3755;border-radius:18px;overflow:hidden;transition:.4s}
+.card{opacity:0;transform:translateY(50px)}.card.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-10px);border-color:#d4af37}
+.card img{width:100%;height:180px;object-fit:cover;transition:.5s}.card:hover img{transform:scale(1.08)}
+.card div,.box{padding:22px}.card h3{font-family:'Playfair Display',serif;color:#d4af37;font-size:24px}
+.card p,.box p{color:#bbb;font-weight:300;line-height:1.7;margin:8px 0}
+.price{font-size:24px;font-weight:800;color:#fff!important}.price span{color:#d4af37}
+.form{max-width:500px;margin:30px auto;padding:30px 20px;background:#17171f;border:1px solid #d4af37;border-radius:20px;text-align:center}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #444;background:#0b0b0f;color:#fff}
+#slide{width:calc(100% - 40px);max-width:900px;height:320px;object-fit:cover;border-radius:20px;border:2px solid #d4af37;display:block;margin:auto;transition:.5s}
+details{background:#17171f;border:1px solid #d4af3755;border-radius:15px;padding:18px;margin:12px auto;max-width:700px}
+summary{cursor:pointer;color:#d4af37;font-weight:600}details p{color:#bbb;font-weight:300;margin-top:12px;line-height:1.7}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #333;margin-top:40px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px 20px;border-radius:30px;text-decoration:none;font-weight:600;animation:pulse 1.5s infinite;box-shadow:0 0 0 0 #25d36699}
+</style>
+</head>
+<body>
 
-<header>
-<p>⭐ 4.6 (21 avis Google) • Ouvert 24h/24</p>
-<h1>ORAL <span>CAR</span></h1>
-<p>Location de voitures à El Jadida</p>
-<a class="btn wa" href="#book">Réserver sur WhatsApp</a>
-<a class="btn" href="tel:+212662329107">📞 06 62 32 91 07</a>
-</header>
+<header><h1>ORAL CAR</h1><p>LOCATION • CONFORT • CONFIANCE</p></header>
+<nav><a href="#">Accueil</a><a href="#voitures">Voitures</a><a href="#reservation">Réservation</a><a href="#avis">Avis</a><a href="#contact">Contact</a></nav>
 
-<div class="bandeau"><div>🚗 Ouvert 24h/24 &nbsp;•&nbsp; 📍 El Jadida &nbsp;•&nbsp; 💬 Réservation WhatsApp &nbsp;•&nbsp; ⭐ 4.6 sur Google</div></div>
-
-<section><h2>Nos voitures</h2><div class="cars" id="cars"></div></section>
-
-<section id="book"><h2>Réservation rapide</h2>
-<input id="name" placeholder="Nom complet">
-<input id="phone" placeholder="Téléphone">
-<select id="car"></select>
-<label>Date de départ</label><input id="d1" type="date">
-<label>Date de retour</label><input id="d2" type="date">
-<input id="place" placeholder="Lieu de livraison: El Jadida, gare, aéroport...">
-<button class="send" onclick="send()">Envoyer sur WhatsApp</button>
+<section class="hero">
+<div class="badge">✦ EL JADIDA ✦</div>
+<h2>Votre voyage commence<br><span class="gold">avec élégance</span></h2>
+<p>Des voitures propres, confortables et prêtes à partir. Réservez en quelques minutes.</p>
+<a class="btn" href="#reservation">Réserver maintenant</a>
 </section>
 
-<section><h2>Nous trouver</h2>
-<p>📍 Bd Khalil Jabrane, Résid. Niama 1, El Jadida 24000</p>
-<a class="btn" href="https://share.google/3sjjgPGCMbFcsVvrs">Ouvrir dans Google Maps</a>
+<h2 class="title" id="voitures">Nos Voitures<small>CHOISISSEZ VOTRE STYLE</small></h2>
+<section class="cars">
+<div class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"><div><h3>Dacia Logan</h3><p>Simple, économique et parfaite pour la ville.</p><p class="price"><span>250 DH</span> / jour</p><br><a class="btn" href="#reservation">Réserver</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"><div><h3>Hyundai Accent</h3><p>Confort, climatisation et conduite douce.</p><p class="price"><span>300 DH</span> / jour</p><br><a class="btn" href="#reservation">Réserver</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800"><div><h3>Premium</h3><p>Le luxe et la puissance pour vos grands moments.</p><p class="price"><span>600 DH</span> / jour</p><br><a class="btn" href="#reservation">Réserver</a></div></div>
 </section>
 
-<a class="float" href="https://wa.me/212662329107">💬 WhatsApp</a>
+<section class="form" id="reservation">
+<h2 class="title">Réservez votre voiture</h2>
+<input id="name" placeholder="Smiytek">
+<select id="car"><option>Dacia Logan - 250 DH</option><option>Hyundai Accent - 300 DH</option><option>Premium - 600 DH</option></select>
+<input id="date1" type="date"><input id="date2" type="date">
+<br><br><button class="btn" style="width:100%" onclick="reserve()">Envoyer sur WhatsApp</button>
+</section>
+
+<h2 class="title">Notre Galerie<small>DÉCOUVREZ NOS VOITURES</small></h2>
+<img id="slide" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000">
+<p style="text-align:center;margin:15px"><button class="btn" onclick="change(-1)">◀</button> <button class="btn" onclick="change(1)">▶</button></p>
+
+<section class="grid">
+<div class="box" style="text-align:center"><h2 class="count" data-n="500" style="color:#d4af37;font-size:36px">0</h2><p>Clients satisfaits</p></div>
+<div class="box" style="text-align:center"><h2 class="count" data-n="30" style="color:#d4af37;font-size:36px">0</h2><p>Voitures</p></div>
+<div class="box" style="text-align:center"><h2 style="color:#d4af37;font-size:36px">24/7</h2><p>Support WhatsApp</p></div>
+<div class="box" style="text-align:center"><h2 style="color:#d4af37;font-size:36px">5 ⭐</h2><p>Note clients</p></div>
+</section>
+
+<h2 class="title" id="avis">Ils nous font confiance<small>AVIS DE NOS CLIENTS</small></h2>
+<section class="grid">
+<div class="box"><p style="color:#d4af37">★★★★★</p><p>"Service zwin bzaf, tonobil n9iya w jawbouni b zerba."</p><b>Youssef - El Jadida</b></div>
+<div class="box"><p style="color:#d4af37">★★★★★</p><p>"Prix mzyan w ta3amol professionnel."</p><b>Salma - Casablanca</b></div>
+<div class="box"><p style="color:#d4af37">★★★★★</p><p>"Krit 3endhom 3 iyam, kolchi daz mzyan."</p><b>Amine - Azemmour</b></div>
+</section>
+
+<h2 class="title">Questions Fréquentes</h2>
+<details><summary>Achno khassni bach nkri ?</summary><p>Permis de conduire + carte nationale.</p></details>
+<details><summary>Wach kayn livraison ?</summary><p>Ah, kanwesslou lik tonobil f El Jadida.</p></details>
+<details><summary>Kifach nkhelles ?</summary><p>Cash wla virement.</p></details>
+<details><summary>Wach kayn assurance ?</summary><p>Ah, ga3 tonobilat 3endhom assurance.</p></details>
+
+<section class="form" id="contact">
+<p style="font-size:40px">📍</p><h2 class="title">Où nous trouver ?</h2>
+<p style="color:#bbb;line-height:1.8">ORAL CAR - El Jadida<br>Ouvert tous les jours : 08:00 - 22:00</p><br>
+<a class="btn" target="_blank" href="https://www.google.com/maps/search/El+Jadida">Voir sur Google Maps</a>
+</section>
+
+<footer>© 2026 ORAL CAR<br><small>Conduisez avec confiance</small></footer>
+<a class="whatsapp" href="https://wa.me/212605127607">WhatsApp</a>
 
 <script>
-const cars=[
-["Dacia Logan","https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"],
-["Dacia Sandero","https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800"],
-["Hyundai Accent","https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"],
-["Renault Clio","https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800"]];
-document.getElementById('cars').innerHTML=cars.map(c=>`<div class="card"><img src="${c[1]}"><div><h3>${c[0]}</h3><p class="price">Prix sur demande</p><button class="send" onclick="car.value='${c[0]}';location.hash='book'">Je réserve</button></div></div>`).join('');
-car.innerHTML=cars.map(c=>`<option>${c[0]}</option>`).join('');
-let obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}));
+function reserve(){let m=`Salam ORAL CAR, ana ${name.value}%0ABghit nkri: ${car.value}%0AMen: ${date1.value}%0AHtal: ${date2.value}`;window.open(`https://wa.me/212600000000?text=${m}`)}
+let imgs=["https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000","https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1000","https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1000","https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000"],i=0;
+function change(d){i=(i+d+imgs.length)%imgs.length;slide.style.opacity=0;setTimeout(()=>{slide.src=imgs[i];slide.style.opacity=1},300)}
+setInterval(()=>change(1),3500);
+let obs=new IntersectionObserver(e=>e.forEach((x,j)=>{if(x.isIntersecting)setTimeout(()=>x.target.classList.add('show'),j*200)}));
 document.querySelectorAll('.card').forEach(c=>obs.observe(c));
-function send(){
-let t=`Bonjour ORAL CAR%0ANom: ${name.value}%0ATéléphone: ${phone.value}%0AVoiture: ${car.value}%0ADépart: ${d1.value}%0ARetour: ${d2.value}%0ALieu: ${place.value}`;
-open('https://wa.me/212662329107?text='+t)}
-</script></body></html> 
+document.querySelectorAll('.count').forEach(el=>{let n=+el.dataset.n,c=0,t=setInterval(()=>{c+=Math.ceil(n/50);if(c>=n){c=n;clearInterval(t)}el.textContent=c+"+"},40)});
+</script>
+</body>
+</html>
